@@ -32,7 +32,7 @@ public class ShiftService : IShiftService
             {
                 ShiftId = s.ShiftId,
                 ShiftCode = s.ShiftCode,
-                ShiftType = s.ShiftType,
+                ShiftType = s.ShiftType!,
                 ShiftStartTime = s.ShiftStartTime,
                 ShiftEndTime = s.ShiftEndTime,
                 CreatedAt = s.CreatedAt
@@ -56,7 +56,7 @@ public class ShiftService : IShiftService
         {
             ShiftId = s.ShiftId,
             ShiftCode = s.ShiftCode,
-            ShiftType = s.ShiftType,
+            ShiftType = s.ShiftType!,
             ShiftStartTime = s.ShiftStartTime,
             ShiftEndTime = s.ShiftEndTime,
             CreatedAt = s.CreatedAt

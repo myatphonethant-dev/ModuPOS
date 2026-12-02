@@ -112,7 +112,7 @@ public class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
         var client = _factory.CreateClient();
 
         // Act
-        var response = await client.PostAsJsonAsync("/api/auth/login", new LoginRequest("non_existent_user", "wrong_password"));
+        var response = await client.PostAsJsonAsync("/api/auth/login", new LoginRequest { Username = "non_existent_user", Password = "wrong_password" });
 
         // Assert
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);

@@ -33,7 +33,7 @@ public class BranchService : IBranchService
                 BranchId = b.BranchId,
                 BranchCode = b.BranchCode,
                 BranchName = b.BranchName,
-                Address = b.Address,
+                Address = b.Address!,
                 CreatedAt = b.CreatedAt
             })
             .ToListAsync(cancellationToken);
@@ -56,7 +56,7 @@ public class BranchService : IBranchService
             BranchId = b.BranchId,
             BranchCode = b.BranchCode,
             BranchName = b.BranchName,
-            Address = b.Address,
+            Address = b.Address!,
             CreatedAt = b.CreatedAt
         });
     }

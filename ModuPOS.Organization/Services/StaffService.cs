@@ -39,10 +39,10 @@ public class StaffService : IStaffService
                 StaffCode = s.StaffCode,
                 StaffName = s.StaffName,
                 DateOfBirth = s.DateOfBirth,
-                Phone = s.Phone,
-                Email = s.Email,
-                Address = s.Address,
-                BranchCode = s.BranchCode,
+                Phone = s.Phone!,
+                Email = s.Email!,
+                Address = s.Address!,
+                BranchCode = s.BranchCode!,
                 IsActive = s.IsActive,
                 CreatedAt = s.CreatedAt
             })
@@ -67,10 +67,10 @@ public class StaffService : IStaffService
             StaffCode = s.StaffCode,
             StaffName = s.StaffName,
             DateOfBirth = s.DateOfBirth,
-            Phone = s.Phone,
-            Email = s.Email,
-            Address = s.Address,
-            BranchCode = s.BranchCode,
+            Phone = s.Phone!,
+            Email = s.Email!,
+            Address = s.Address!,
+            BranchCode = s.BranchCode!,
             IsActive = s.IsActive,
             CreatedAt = s.CreatedAt
         });

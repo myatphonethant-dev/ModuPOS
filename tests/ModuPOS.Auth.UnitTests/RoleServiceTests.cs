@@ -58,9 +58,11 @@ public class RoleServiceTests
             // Act
             var result = await service.UpdateRoleAsync(
                 role.Id,
-                new UpdateRoleRequest(
-                    PermissionIdsToAdd: [delete.Id],
-                    PermissionIdsToRemove: [view.Id]));
+                new UpdateRoleRequest
+                {
+                    PermissionIdsToAdd = [delete.Id],
+                    PermissionIdsToRemove = [view.Id]
+                });
 
             // Assert
             Assert.True(result.IsSuccess);
@@ -89,7 +91,10 @@ public class RoleServiceTests
             // Act
             var result = await service.UpdateRoleAsync(
                 role.Id,
-                new UpdateRoleRequest(PermissionIdsToAdd: [create.Id]));
+                new UpdateRoleRequest
+                {
+                    PermissionIdsToAdd = [create.Id]
+                });
 
             // Assert
             Assert.True(result.IsSuccess);
@@ -114,7 +119,7 @@ public class RoleServiceTests
             var service = new RoleService(context);
 
             // Act
-            var result = await service.UpdateRoleAsync(role.Id, new UpdateRoleRequest(Name: "Lead Cashier"));
+            var result = await service.UpdateRoleAsync(role.Id, new UpdateRoleRequest { Name = "Lead Cashier" });
 
             // Assert
             Assert.True(result.IsSuccess);
@@ -136,9 +141,11 @@ public class RoleServiceTests
             // Act
             var result = await service.UpdateRoleAsync(
                 role.Id,
-                new UpdateRoleRequest(
-                    PermissionIdsToAdd: [view.Id],
-                    PermissionIdsToRemove: [view.Id]));
+                new UpdateRoleRequest
+                {
+                    PermissionIdsToAdd = [view.Id],
+                    PermissionIdsToRemove = [view.Id]
+                });
 
             // Assert
             Assert.True(result.IsFailure);
@@ -158,7 +165,10 @@ public class RoleServiceTests
             // Act
             var result = await service.UpdateRoleAsync(
                 role.Id,
-                new UpdateRoleRequest(PermissionIdsToAdd: [999]));
+                new UpdateRoleRequest
+                {
+                    PermissionIdsToAdd = [999]
+                });
 
             // Assert
             Assert.True(result.IsFailure);

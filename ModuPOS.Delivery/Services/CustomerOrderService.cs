@@ -122,7 +122,7 @@ public class CustomerOrderService : ICustomerOrderService
         return Result<CreatedCustomerOrderResponse>.Success(new CreatedCustomerOrderResponse
         {
             Order = Map(order),
-            PickupCode = pickupCode
+            PickupCode = pickupCode!
         }, "Order created successfully.");
     }
 
@@ -443,23 +443,23 @@ public class CustomerOrderService : ICustomerOrderService
         BranchId = order.BranchId,
         CustomerName = order.CustomerName,
         CustomerPhone = order.CustomerPhone,
-        CustomerEmail = order.CustomerEmail,
+        CustomerEmail = order.CustomerEmail!,
 
         FulfillmentType = (FulfillmentType)order.FulfillmentType,
         PaymentMethod = (DeliveryPaymentMethod)order.PaymentMethod,
         PaymentStatus = (OrderPaymentStatus)order.PaymentStatus,
         Status = (CustomerOrderStatus)order.Status,
 
-        DeliveryAddress = order.DeliveryAddress,
-        DeliveryInstructions = order.DeliveryInstructions,
-        CustomerNote = order.CustomerNote,
+        DeliveryAddress = order.DeliveryAddress!,
+        DeliveryInstructions = order.DeliveryInstructions!,
+        CustomerNote = order.CustomerNote!,
 
         Subtotal = order.Subtotal,
         DeliveryFee = order.DeliveryFee,
         Total = order.Total,
 
-        RiderName = order.RiderName,
-        RiderPhone = order.RiderPhone,
+        RiderName = order.RiderName!,
+        RiderPhone = order.RiderPhone!,
 
         CreatedAt = order.CreatedAt,
         UpdatedAt = order.UpdatedAt

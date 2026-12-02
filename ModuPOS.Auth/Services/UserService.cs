@@ -23,7 +23,16 @@ public class UserService(AppDbContext context) : IUserService
             join r in context.Roles.AsNoTracking().Where(x => !x.IsDeleted) on u.RoleId equals r.Id into roleGroup
             from role in roleGroup.DefaultIfEmpty()
             orderby u.Id
-            select new UserResponseDto(u.Id, u.RoleId, u.Username, u.Email, u.IsActive, u.CreatedAt, role != null ? role.Name : null)
+            select new UserResponseDto
+            {
+                Id = u.Id,
+                RoleId = u.RoleId,
+                Username = u.Username,
+                Email = u.Email!,
+                IsActive = u.IsActive,
+                CreatedAt = u.CreatedAt,
+                RoleName = role.Name
+            }
         )
         .Skip((request.PageNumber - 1) * request.PageSize)
         .Take(request.PageSize)
@@ -44,7 +53,16 @@ public class UserService(AppDbContext context) : IUserService
 
         var role = await context.Roles.AsNoTracking().FirstOrDefaultAsync(r => r.Id == u.RoleId && !r.IsDeleted, cancellationToken);
 
-        return Result<UserResponseDto>.Success(new UserResponseDto(u.Id, u.RoleId, u.Username, u.Email, u.IsActive, u.CreatedAt, role?.Name));
+        return Result<UserResponseDto>.Success(new UserResponseDto
+        {
+            Id = u.Id,
+            RoleId = u.RoleId,
+            Username = u.Username,
+            Email = u.Email!,
+            IsActive = u.IsActive,
+            CreatedAt = u.CreatedAt,
+            RoleName = role!.Name
+        });
     }
 
     public async Task<Result<UserResponseDto>> CreateUserAsync(CreateUserRequest request, CancellationToken cancellationToken = default)
@@ -78,7 +96,16 @@ public class UserService(AppDbContext context) : IUserService
 
         var role = await context.Roles.AsNoTracking().FirstOrDefaultAsync(r => r.Id == user.RoleId, cancellationToken);
 
-        return Result<UserResponseDto>.Success(new UserResponseDto(user.Id, user.RoleId, user.Username, user.Email, user.IsActive, user.CreatedAt, role?.Name));
+        return Result<UserResponseDto>.Success(new UserResponseDto
+        {
+            Id = user.Id,
+            RoleId = user.RoleId,
+            Username = user.Username,
+            Email = user.Email!,
+            IsActive = user.IsActive,
+            CreatedAt = user.CreatedAt,
+            RoleName = role!.Name
+        });
     }
 
     public async Task<Result<UserResponseDto>> UpdateUserAsync(int id, UpdateUserRequest request, CancellationToken cancellationToken = default)
@@ -101,7 +128,16 @@ public class UserService(AppDbContext context) : IUserService
 
         var role = await context.Roles.AsNoTracking().FirstOrDefaultAsync(r => r.Id == user.RoleId, cancellationToken);
 
-        return Result<UserResponseDto>.Success(new UserResponseDto(user.Id, user.RoleId, user.Username, user.Email, user.IsActive, user.CreatedAt, role?.Name));
+        return Result<UserResponseDto>.Success(new UserResponseDto
+        {
+            Id = user.Id,
+            RoleId = user.RoleId,
+            Username = user.Username,
+            Email = user.Email!,
+            IsActive = user.IsActive,
+            CreatedAt = user.CreatedAt,
+            RoleName = role!.Name
+        });
     }
 
     public async Task<Result> DeleteUserAsync(int id, CancellationToken cancellationToken = default)

@@ -131,14 +131,16 @@ public class AuthService(AppDbContext context, IConfiguration configuration) : I
         context.RefreshTokens.Add(newRefreshToken);
         await context.SaveChangesAsync(cancellationToken);
 
-        return Result<LoginResponse>.Success(new LoginResponse(
-            accessToken,
-            refreshTokenString,
-            expiresAt,
-            user.Id,
-            user.Username,
-            user.RoleId,
-            role?.Name,
-            permissions));
+        return Result<LoginResponse>.Success(new LoginResponse
+        {
+            AccessToken = accessToken,
+            RefreshToken = refreshTokenString,
+            ExpiresAt = expiresAt,
+            UserId = user.Id,
+            Username = user.Username,
+            RoleId = user.RoleId,
+            RoleName = role!.Name,
+            Permissions = permissions
+        });
     }
 }

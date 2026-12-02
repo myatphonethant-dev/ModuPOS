@@ -30,7 +30,7 @@ public class ProductServiceTests
             Name = "Coca Cola",
             Price = 1500m,
             Quantity = 50m,
-            ImageUrl = null
+            ImageUrl = null!
         };
 
         // Act

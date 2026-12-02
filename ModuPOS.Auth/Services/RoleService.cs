@@ -1,5 +1,3 @@
-namespace ModuPOS.Auth.Services;
-
 using Microsoft.EntityFrameworkCore;
 using ModuPOS.Auth.DTOs;
 using ModuPOS.Auth.Interfaces;
@@ -7,8 +5,17 @@ using ModuPOS.Database.AppDbContextModels;
 using ModuPOS.Shared.Pagination;
 using ModuPOS.Shared.Results;
 
-public class RoleService(AppDbContext context) : IRoleService
+namespace ModuPOS.Auth.Services;
+
+public class RoleService : IRoleService
 {
+    private readonly AppDbContext context;
+
+    public RoleService(AppDbContext context)
+    {
+        this.context = context;
+    }
+
     public async Task<PagedResult<RoleDto>> GetRolesAsync(PaginationRequest request, CancellationToken cancellationToken = default)
     {
         var query = context.Roles
@@ -35,11 +42,13 @@ public class RoleService(AppDbContext context) : IRoleService
         var list = pagedRoles.Select(r =>
         {
             var perms = rolePermissions.Where(rp => rp.RoleId == r.Id).ToList();
-            return new RoleDto(
-                r.Id,
-                r.Name,
-                perms.Select(p => p.Id).ToList(),
-                perms.Select(p => p.Name).ToList());
+            return new RoleDto
+            {
+                Id = r.Id,
+                Name = r.Name,
+                PermissionIds = perms.Select(p => p.Id).ToList(),
+                PermissionNames = perms.Select(p => p.Name).ToList()
+            };
         }).ToList();
 
         var pagination = new Pagination(request.PageNumber, request.PageSize, totalCount);
@@ -61,11 +70,13 @@ public class RoleService(AppDbContext context) : IRoleService
             select new { p.Id, p.Name }
         ).ToListAsync(cancellationToken);
 
-        return Result<RoleDto>.Success(new RoleDto(
-            r.Id,
-            r.Name,
-            perms.Select(p => p.Id).ToList(),
-            perms.Select(p => p.Name).ToList()));
+        return Result<RoleDto>.Success(new RoleDto
+        {
+            Id = r.Id,
+            Name = r.Name,
+            PermissionIds = perms.Select(p => p.Id).ToList(),
+            PermissionNames = perms.Select(p => p.Name).ToList()
+        });
     }
 
     public async Task<Result<RoleDto>> CreateRoleAsync(CreateRoleRequest request, CancellationToken cancellationToken = default)
@@ -110,7 +121,13 @@ public class RoleService(AppDbContext context) : IRoleService
             await context.SaveChangesAsync(cancellationToken);
         }
 
-        return Result<RoleDto>.Success(new RoleDto(role.Id, role.Name, permissionIds, permissionNames));
+        return Result<RoleDto>.Success(new RoleDto
+        {
+            Id = role.Id,
+            Name = role.Name,
+            PermissionIds = permissionIds,
+            PermissionNames = permissionNames
+        });
     }
 
     public async Task<Result<RoleDto>> UpdateRoleAsync(int id, UpdateRoleRequest request, CancellationToken cancellationToken = default)

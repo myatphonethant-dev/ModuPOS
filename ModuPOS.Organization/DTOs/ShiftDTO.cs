@@ -58,5 +58,5 @@ public class StaffShiftResponseDto
 
     public string ShiftCode { get; set; } = string.Empty;
 
-    public string StaffName { get; set; } = string.Empty;
+    public string? StaffName { get; set; }
 }

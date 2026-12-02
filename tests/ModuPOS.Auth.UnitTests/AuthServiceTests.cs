@@ -61,7 +61,7 @@ public class AuthServiceTests
         var service = new AuthService(context, config);
 
         // Act
-        var result = await service.LoginAsync(new LoginRequest("admin", "Password123!"));
+        var result = await service.LoginAsync(new LoginRequest { Username = "admin", Password = "Password123!" });
 
         // Assert
         Assert.True(result.IsSuccess);
@@ -96,7 +96,7 @@ public class AuthServiceTests
         var service = new AuthService(context, config);
 
         // Act
-        var result = await service.LoginAsync(new LoginRequest("admin", "WrongPassword!"));
+        var result = await service.LoginAsync(new LoginRequest { Username = "admin", Password = "WrongPassword!" });
 
         // Assert
         Assert.False(result.IsSuccess);
@@ -136,7 +136,7 @@ public class AuthServiceTests
         var service = new AuthService(context, config);
 
         // Act
-        var result = await service.RefreshTokenAsync(new RefreshTokenRequest("test-refresh-token-123"));
+        var result = await service.RefreshTokenAsync(new RefreshTokenRequest { RefreshToken = "test-refresh-token-123" });
 
         // Assert
         Assert.True(result.IsSuccess);

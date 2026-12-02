@@ -42,9 +42,9 @@ public class ProductService : IProductService
                 Name = p.Name,
                 Price = p.Price,
                 Quantity = p.Quantity,
-                ImageUrl = p.ImageUrl,
+                ImageUrl = p.ImageUrl!,
                 CreatedAt = p.CreatedAt,
-                CategoryName = cat != null ? cat.CategoryName : null
+                CategoryName = cat.CategoryName
             }
         )
         .Skip((request.PageNumber - 1) * request.PageSize)
@@ -87,9 +87,9 @@ public class ProductService : IProductService
                 Name = p.Name,
                 Price = p.Price,
                 Quantity = p.Quantity,
-                ImageUrl = p.ImageUrl,
+                ImageUrl = p.ImageUrl!,
                 CreatedAt = p.CreatedAt,
-                CategoryName = cat != null ? cat.CategoryName : null
+                CategoryName = cat.CategoryName
             }
         )
         .Skip((request.PageNumber - 1) * request.PageSize)
@@ -126,9 +126,9 @@ public class ProductService : IProductService
             Name = p.Name,
             Price = p.Price,
             Quantity = p.Quantity,
-            ImageUrl = p.ImageUrl,
+            ImageUrl = p.ImageUrl!,
             CreatedAt = p.CreatedAt,
-            CategoryName = categoryName
+            CategoryName = categoryName!
         });
     }
 
